@@ -43,3 +43,15 @@ Abhijeet Biradar
 
 ## Project
 CodeAlpha Full Stack Development Internship
+
+
+## Website Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Homepage
+![Homepage](screenshots/homepage.png)
+
+### Profile Page
+![Profile Page](screenshots/profile.png)
