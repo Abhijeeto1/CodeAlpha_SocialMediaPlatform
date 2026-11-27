@@ -1,0 +1,448 @@
+
+{% extends 'social/base.html' %}
+
+{% block content %}
+
+<style>
+    .feed-layout {
+        max-width: 1050px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: minmax(0, 630px) minmax(200px, 280px);
+        gap: 30px;
+        justify-content: center;
+    }
+
+    .feed-main {
+        min-width: 0;
+    }
+
+    .stories {
+        display: flex;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 18px;
+        background: #181818;
+        border: 1px solid #262626;
+        border-radius: 14px;
+        margin-bottom: 22px;
+    }
+
+    .story {
+        text-align: center;
+        min-width: 65px;
+    }
+
+    .story-ring {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        padding: 3px;
+        background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+        margin: auto;
+    }
+
+    .story-ring span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        background: #202020;
+        border: 2px solid #181818;
+        border-radius: 50%;
+        font-size: 24px;
+    }
+
+    .story-name {
+        font-size: 11px;
+        color: #ccc;
+        margin-top: 7px;
+    }
+
+    .composer {
+        background: #181818;
+        border: 1px solid #262626;
+        padding: 20px;
+        border-radius: 14px;
+        margin-bottom: 22px;
+    }
+
+    .composer h3 {
+        margin-top: 0;
+    }
+
+    .composer textarea {
+        min-height: 80px;
+    }
+
+    .upload-label {
+        display: block;
+        margin: 10px 0;
+        color: #ccc;
+        font-size: 14px;
+    }
+
+    .post {
+        padding: 0;
+        overflow: hidden;
+        background: #181818;
+        border: 1px solid #262626;
+        border-radius: 14px;
+        margin-bottom: 25px;
+    }
+
+    .post-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 15px;
+    }
+
+    .post-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: bold;
+    }
+
+    .avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #fd5949, #c13584, #833ab4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: white;
+    }
+
+    .post-image {
+        display: block;
+        width: 100%;
+        max-height: 600px;
+        object-fit: contain;
+        background: #080808;
+        border-radius: 0;
+    }
+
+    .post-body {
+        padding: 15px;
+    }
+
+    .post-actions {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+
+    .action-btn {
+        background: #252525;
+        padding: 9px 14px;
+        border-radius: 8px;
+    }
+
+    .like-btn {
+        background: #292020;
+    }
+
+    .follow-btn {
+        background: #303030;
+        font-size: 12px;
+        padding: 7px 11px;
+    }
+
+    .delete-btn {
+        background: #3a1717;
+        color: #ff7777;
+        padding: 7px 11px;
+        font-size: 12px;
+    }
+
+    .comment {
+        font-size: 14px;
+        margin: 10px 0;
+        word-break: break-word;
+    }
+
+    .comment-form {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+    }
+
+    .comment-form input {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .comment-form button {
+        white-space: nowrap;
+        padding: 9px 12px;
+    }
+
+    .right-panel {
+        padding-top: 10px;
+    }
+
+    .suggestion {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .suggestion-name {
+        font-size: 13px;
+        font-weight: bold;
+        word-break: break-word;
+    }
+
+    .suggestion-sub {
+        font-size: 11px;
+        color: #888;
+        margin-top: 4px;
+    }
+
+    .empty-feed {
+        text-align: center;
+        padding: 40px 15px;
+        background: #181818;
+        border: 1px solid #262626;
+        border-radius: 14px;
+        color: #aaa;
+    }
+
+    @media(max-width: 1000px) {
+        .feed-layout {
+            grid-template-columns: minmax(0, 630px);
+        }
+
+        .right-panel {
+            display: none;
+        }
+    }
+
+    @media(max-width: 600px) {
+        .stories {
+            padding: 12px;
+            gap: 12px;
+        }
+
+        .post {
+            border-radius: 10px;
+        }
+
+        .composer {
+            padding: 14px;
+        }
+    }
+</style>
+
+<div class="feed-layout">
+
+    <div class="feed-main">
+
+        <!-- Stories -->
+        <div class="stories">
+            <div class="story">
+                <div class="story-ring"><span>👤</span></div>
+                <div class="story-name">Your story</div>
+            </div>
+            <div class="story">
+                <div class="story-ring"><span>🌸</span></div>
+                <div class="story-name">Friends</div>
+            </div>
+            <div class="story">
+                <div class="story-ring"><span>🌍</span></div>
+                <div class="story-name">Explore</div>
+            </div>
+            <div class="story">
+                <div class="story-ring"><span>🎵</span></div>
+                <div class="story-name">Music</div>
+            </div>
+            <div class="story">
+                <div class="story-ring"><span>✨</span></div>
+                <div class="story-name">Moments</div>
+            </div>
+        </div>
+
+        <!-- Create Post -->
+        {% if user.is_authenticated %}
+        <div class="composer">
+            <h3>✨ Create a post</h3>
+
+            <form method="POST"
+                  action="{% url 'create_post' %}"
+                  enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <textarea name="content"
+                          placeholder="What's on your mind, {{ user.username }}?"></textarea>
+
+                <label class="upload-label">📷 Add a photo</label>
+                <input type="file" name="image" accept="image/*">
+
+                <button type="submit">Share Post 🚀</button>
+            </form>
+        </div>
+        {% endif %}
+
+        <h2>🏠 Your Feed</h2>
+
+        <!-- Posts -->
+        {% for post in posts %}
+
+        <div class="post">
+
+            <!-- Post Header -->
+            <div class="post-header">
+                <div class="post-user">
+                    <div class="avatar">
+                        {{ post.user.username|first|upper }}
+                    </div>
+
+                    <div>
+                        <div>{{ post.user.username }}</div>
+                        <div class="muted">SocialConnect ✨</div>
+                    </div>
+                </div>
+
+                {% if user.is_authenticated and post.user != user %}
+                <form method="POST" action="{% url 'follow_user' post.user.id %}">
+                    {% csrf_token %}
+                    {% if post.user.id in followed_ids %}
+                        <button class="follow-btn" type="submit">Following ✓</button>
+                    {% else %}
+                        <button class="follow-btn" type="submit">Follow +</button>
+                    {% endif %}
+                </form>
+                {% endif %}
+            </div>
+
+            <!-- Post Image -->
+            {% if post.image %}
+                <img class="post-image"
+                     src="{{ post.image.url }}"
+                     alt="Post image">
+            {% endif %}
+
+            <!-- Post Content -->
+            <div class="post-body">
+
+                {% if post.content %}
+                <p>
+                    <strong>{{ post.user.username }}</strong>
+                    {{ post.content }}
+                </p>
+                {% endif %}
+
+                <!-- Like Button -->
+            <div class="post-actions">
+               <form method="POST" action="{% url 'like_post' post.id %}">
+        {% csrf_token %}
+
+        {% if post.id in liked_post_ids %}
+            <button class="action-btn like-btn" type="submit">
+                ❤️ Liked ({{ post.likes.count }})
+            </button>
+        {% else %}
+            <button class="action-btn" type="submit">
+                🤍 Like ({{ post.likes.count }})
+            </button>
+        {% endif %}
+                </form>
+            </div>
+
+                <!-- Delete Post: only post owner sees this -->
+                {% if user.is_authenticated and post.user_id == user.id %}
+                <form method="POST"
+                      action="{% url 'delete_post' post.id %}"
+                      onsubmit="return confirm('Are you sure you want to delete this post?');">
+                    {% csrf_token %}
+                    <button class="delete-btn" type="submit">
+                        🗑 Delete Post
+                    </button>
+                </form>
+                {% endif %}
+
+                <!-- Comments -->
+                <h4>💬 Comments</h4>
+
+                {% for comment in post.comments.all %}
+                    <div class="comment">
+                        <strong>{{ comment.user.username }}</strong>
+                        {{ comment.content }}
+                    </div>
+                {% empty %}
+                    <p class="muted">No comments yet. Be the first!</p>
+                {% endfor %}
+
+                <!-- Add Comment -->
+                {% if user.is_authenticated %}
+                <form class="comment-form"
+                      method="POST"
+                      action="{% url 'add_comment' post.id %}">
+                    {% csrf_token %}
+                    <input type="text"
+                           name="content"
+                           placeholder="Add a comment..."
+                           required>
+                    <button type="submit">Send</button>
+                </form>
+                {% endif %}
+
+            </div>
+        </div>
+
+        {% empty %}
+            <div class="empty-feed">
+                <h2>📷 No posts yet</h2>
+                <p>Share your first moment and start your feed!</p>
+            {% if not user.is_authenticated %}
+                <a class="btn" href="/register/">Join SocialConnect</a>
+            {% endif %}
+            </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Right Suggestions Panel -->
+    <aside class="right-panel">
+
+        {% if user.is_authenticated %}
+        <div class="suggestion">
+            <div class="avatar">{{ user.username|first|upper }}</div>
+            <div>
+                <div class="suggestion-name">{{ user.username }}</div>
+                <div class="suggestion-sub">Welcome to SocialConnect</div>
+            </div>
+        </div>
+        {% else %}
+        <div class="suggestion">
+            <div class="avatar">S</div>
+            <div>
+                <div class="suggestion-name">SocialConnect</div>
+                <div class="suggestion-sub">Connect with people</div>
+            </div>
+        </div>
+        {% endif %}
+
+        <hr>
+
+        <h4>✨ Community</h4>
+        <p class="muted">Discover posts, share your moments, and connect with people.</p>
+
+        <h4>About</h4>
+        <p class="muted">
+            SocialConnect is your space to share photos, ideas, and memories with friends.
+        </p>
+
+    </aside>
+
+</div>
+
+{% endblock %}

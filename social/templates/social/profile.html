@@ -1,0 +1,135 @@
+
+{% extends 'social/base.html' %}
+
+{% block content %}
+
+<style>
+    .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 35px;
+        padding: 30px 10px;
+        border-bottom: 1px solid #333;
+        margin-bottom: 25px;
+    }
+
+    .profile-avatar {
+        width: 115px;
+        height: 115px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #fd5949, #c13584, #833ab4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 45px;
+        font-weight: bold;
+    }
+
+    .profile-stats {
+        display: flex;
+        gap: 30px;
+        margin: 20px 0;
+    }
+
+    .profile-stats strong {
+        color: white;
+    }
+
+    .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 5px;
+    }
+
+    .profile-grid img,
+    .profile-text-post {
+        width: 100%;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        background: #242424;
+    }
+
+    .profile-text-post {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        overflow: hidden;
+        color: #ddd;
+        font-size: 13px;
+        text-align: center;
+    }
+
+    @media(max-width: 600px) {
+        .profile-header {
+            gap: 15px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            font-size: 30px;
+        }
+
+        .profile-stats {
+            gap: 12px;
+            font-size: 13px;
+        }
+    }
+</style>
+
+<div class="profile-header">
+
+    <div class="profile-avatar">
+        {{ profile_user.username|first|upper }}
+    </div>
+
+    <div>
+        <h2>{{ profile_user.username }}</h2>
+
+        <div class="profile-stats">
+            <span><strong>{{ user_posts.count }}</strong> Posts</span>
+            <span><strong>{{ followers_count }}</strong> Followers</span>
+            <span><strong>{{ following_count }}</strong> Following</span>
+        </div>
+
+        {% if profile_data.bio %}
+            <p>{{ profile_data.bio }}</p>
+        {% else %}
+            <p class="muted">Welcome to my profile ✨</p>
+        {% endif %}
+
+        {% if user.is_authenticated and user != profile_user %}
+            <form method="POST" action="{% url 'follow_user' profile_user.id %}">
+                {% csrf_token %}
+
+                {% if is_following %}
+                    <button type="submit">Following ✓</button>
+                {% else %}
+                    <button type="submit">Follow +</button>
+                {% endif %}
+            </form>
+        {% endif %}
+    </div>
+
+</div>
+
+<h3>📷 Posts</h3>
+
+<div class="profile-grid">
+    {% for post in user_posts %}
+
+        {% if post.image %}
+            <img src="{{ post.image.url }}" alt="User post">
+        {% else %}
+            <div class="profile-text-post">
+                {{ post.content|truncatechars:100 }}
+            </div>
+        {% endif %}
+
+    {% empty %}
+        <p class="muted">No posts shared yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

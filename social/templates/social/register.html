@@ -1,0 +1,127 @@
+
+{% extends 'social/base.html' %}
+
+{% block content %}
+
+<style>
+    .auth-wrapper {
+        min-height: 75vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 430px;
+        background: #181818;
+        border: 1px solid #303030;
+        border-radius: 16px;
+        padding: 35px;
+        text-align: center;
+        box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+    }
+
+    .auth-logo {
+        font-size: 30px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        background: linear-gradient(45deg, #ff4d6d, #c850c0, #6366f1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .auth-subtitle {
+        color: #aaa;
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .auth-card form p {
+        text-align: left;
+        color: #ddd;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .auth-card form label {
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .auth-card input {
+        width: 100%;
+        background: #242424;
+        color: white;
+        border: 1px solid #383838;
+        padding: 13px;
+        border-radius: 8px;
+        margin-top: 5px;
+    }
+
+    .auth-card button {
+        width: 100%;
+        margin-top: 12px;
+        padding: 13px;
+    }
+
+    .auth-footer {
+        margin-top: 25px;
+        color: #aaa;
+        font-size: 14px;
+    }
+
+    .auth-footer a {
+        color: #d98bff;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+
+    .helptext {
+        display: block;
+        color: #888;
+        font-size: 11px;
+        margin-top: 6px;
+    }
+
+    .errorlist {
+        color: #ff7777;
+        text-align: left;
+        font-size: 13px;
+    }
+</style>
+
+<div class="auth-wrapper">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">SocialConnect ✨</div>
+
+        <h2>Create Your Account</h2>
+
+        <p class="auth-subtitle">
+            Join the community and share your moments.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Create Account →</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

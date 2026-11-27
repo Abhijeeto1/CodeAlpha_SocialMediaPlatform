@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f0f0f0f;
+            color: #f5f5f5;
+        }
+
+        /* Sidebar */
+        nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 235px;
+            background: #000;
+            border-right: 1px solid #262626;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: bold;
+            margin: 10px 0 35px 8px;
+            background: linear-gradient(45deg, #ff4d6d, #c850c0, #6366f1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            display: block;
+            color: #f5f5f5;
+            text-decoration: none;
+            padding: 15px 12px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            background: #202020;
+            transform: scale(1.02);
+        }
+
+        .nav-icon {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        .nav-bottom {
+            margin-top: auto;
+        }
+
+        /* Main area */
+        .main-area {
+            margin-left: 235px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            height: 65px;
+            border-bottom: 1px solid #262626;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 35px;
+            background: #0f0f0f;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-title {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .topbar-user {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 25px auto;
+            padding: 15px 25px;
+        }
+
+        /* Cards */
+        .card, .post {
+            background: #181818;
+            border: 1px solid #262626;
+            padding: 20px;
+            margin-bottom: 22px;
+            border-radius: 14px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            background: #242424;
+            color: white;
+            border: 1px solid #363636;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #777;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        button, .btn {
+            background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045);
+            color: white;
+            border: 0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        button:hover, .btn:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+
+        .muted {
+            color: #a8a8a8;
+            font-size: 13px;
+        }
+
+        form.inline {
+            display: inline-block;
+        }
+
+        h1, h2, h3, h4 {
+            color: #f5f5f5;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #262626;
+            margin: 20px 0;
+        }
+
+        img {
+            border-radius: 10px;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                width: 65px;
+                padding: 15px 8px;
+                align-items: center;
+            }
+
+            .brand {
+                font-size: 0;
+                margin: 10px 0 25px;
+            }
+
+            .brand::after {
+                content: "SC";
+                font-size: 22px;
+                background: linear-gradient(45deg, #ff4d6d, #c850c0);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+
+            nav a {
+                text-align: center;
+                padding: 14px 5px;
+                font-size: 0;
+                width: 48px;
+            }
+
+            .nav-icon {
+                font-size: 22px;
+                margin: 0;
+            }
+
+            .main-area {
+                margin-left: 65px;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .container {
+                padding: 10px;
+                margin: 12px auto;
+            }
+
+            .card, .post {
+                padding: 14px;
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="brand">SocialConnect</div>
+
+    <a href="/">
+        <span class="nav-icon">🏠</span> Home
+    </a>
+
+    <a href="/">
+        <span class="nav-icon">🔍</span> Explore
+    </a>
+
+    <a href="/">
+        <span class="nav-icon">💬</span> Messages
+    </a>
+
+    <a href="/">
+        <span class="nav-icon">❤️</span> Notifications
+    </a>
+
+    {% if user.is_authenticated %}
+            <a href="{% url 'profile' user.username %}">
+                <span class="nav-icon">👤</span> Profile
+            </a>
+        <div class="nav-bottom">
+            <a href="/logout/">
+                <span class="nav-icon">🚪</span> Logout
+            </a>
+        </div>
+    {% else %}
+        <div class="nav-bottom">
+            <a href="/login/">
+                <span class="nav-icon">🔑</span> Login
+            </a>
+            <a href="/register/">
+                <span class="nav-icon">📝</span> Register
+            </a>
+        </div>
+    {% endif %}
+</nav>
+
+<div class="main-area">
+
+    <header class="topbar">
+        <div class="topbar-title">SocialConnect ✨</div>
+
+        <div class="topbar-user">
+            {% if user.is_authenticated %}
+                Welcome, {{ user.username }}
+            {% else %}
+                Welcome, Guest
+            {% endif %}
+        </div>
+    </header>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>
