@@ -4,132 +4,188 @@
 {% block content %}
 
 <style>
+.profile-container {
+    max-width: 850px;
+    margin: 30px auto;
+    padding: 30px;
+    color: #ffffff;
+    background: #181818;
+    border-radius: 15px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #444;
+}
+
+.profile-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff512f, #dd2476, #7b2ff7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: bold;
+    color: white;
+    flex-shrink: 0;
+}
+
+.profile-info h2 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.profile-stats strong {
+    color: #ffffff;
+}
+
+.profile-bio {
+    color: #dddddd;
+    margin-top: 10px;
+}
+
+.profile-follow-btn {
+    background: #0095f6;
+    color: white;
+    border: none;
+    padding: 9px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.profile-follow-btn:hover {
+    background: #1877f2;
+}
+
+.profile-posts-title {
+    color: white;
+    margin: 25px 0;
+}
+
+.profile-post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.profile-post {
+    background: #252525;
+    border-radius: 8px;
+    overflow: hidden;
+    min-height: 150px;
+    color: white;
+}
+
+.profile-post img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.profile-post p {
+    padding: 10px;
+    color: white;
+}
+
+.no-posts {
+    color: #bbbbbb;
+    text-align: center;
+    padding: 35px 10px;
+}
+
+@media(max-width: 600px) {
+    .profile-container {
+        padding: 15px;
+    }
+
     .profile-header {
-        display: flex;
-        align-items: center;
-        gap: 35px;
-        padding: 30px 10px;
-        border-bottom: 1px solid #333;
-        margin-bottom: 25px;
+        gap: 15px;
     }
 
     .profile-avatar {
-        width: 115px;
-        height: 115px;
-        border-radius: 50%;
-        background: linear-gradient(45deg, #fd5949, #c13584, #833ab4);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 45px;
-        font-weight: bold;
+        width: 75px;
+        height: 75px;
+        font-size: 30px;
     }
 
     .profile-stats {
-        display: flex;
-        gap: 30px;
-        margin: 20px 0;
-    }
-
-    .profile-stats strong {
-        color: white;
-    }
-
-    .profile-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 5px;
-    }
-
-    .profile-grid img,
-    .profile-text-post {
-        width: 100%;
-        aspect-ratio: 1 / 1;
-        object-fit: cover;
-        background: #242424;
-    }
-
-    .profile-text-post {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 12px;
-        overflow: hidden;
-        color: #ddd;
+        gap: 12px;
         font-size: 13px;
-        text-align: center;
     }
-
-    @media(max-width: 600px) {
-        .profile-header {
-            gap: 15px;
-        }
-
-        .profile-avatar {
-            width: 80px;
-            height: 80px;
-            font-size: 30px;
-        }
-
-        .profile-stats {
-            gap: 12px;
-            font-size: 13px;
-        }
-    }
+}
 </style>
 
-<div class="profile-header">
+<div class="profile-container">
 
-    <div class="profile-avatar">
-        {{ profile_user.username|first|upper }}
-    </div>
+    <div class="profile-header">
 
-    <div>
-        <h2>{{ profile_user.username }}</h2>
-
-        <div class="profile-stats">
-            <span><strong>{{ user_posts.count }}</strong> Posts</span>
-            <span><strong>{{ followers_count }}</strong> Followers</span>
-            <span><strong>{{ following_count }}</strong> Following</span>
+        <div class="profile-avatar">
+            {{ profile_user.username|first|upper }}
         </div>
 
-        {% if profile_data.bio %}
-            <p>{{ profile_data.bio }}</p>
-        {% else %}
-            <p class="muted">Welcome to my profile ✨</p>
-        {% endif %}
+        <div class="profile-info">
 
-        {% if user.is_authenticated and user != profile_user %}
-            <form method="POST" action="{% url 'follow_user' profile_user.id %}">
-                {% csrf_token %}
+            <h2>{{ profile_user.username }}</h2>
 
-                {% if is_following %}
-                    <button type="submit">Following ✓</button>
-                {% else %}
-                    <button type="submit">Follow +</button>
-                {% endif %}
-            </form>
-        {% endif %}
+            <div class="profile-stats">
+                <span><strong>{{ user_posts.count }}</strong> Posts</span>
+                <span><strong>{{ followers_count }}</strong> Followers</span>
+                <span><strong>{{ following_count }}</strong> Following</span>
+            </div>
+
+            {% if request.user != profile_user %}
+                <form method="POST" action="{% url 'follow_user' profile_user.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="profile-follow-btn">
+                        {% if is_following %}Unfollow{% else %}Follow{% endif %}
+                    </button>
+                </form>
+            {% endif %}
+
+            <p class="profile-bio">
+                {{ profile_data.bio|default:"Welcome to my profile ✨" }}
+            </p>
+
+        </div>
     </div>
 
-</div>
+    <h3 class="profile-posts-title">📷 Posts</h3>
 
-<h3>📷 Posts</h3>
+    <div class="profile-post-grid">
 
-<div class="profile-grid">
-    {% for post in user_posts %}
+        {% for post in user_posts %}
+            <div class="profile-post">
 
-        {% if post.image %}
-            <img src="{{ post.image.url }}" alt="User post">
-        {% else %}
-            <div class="profile-text-post">
-                {{ post.content|truncatechars:100 }}
+                {% if post.image %}
+                    <img src="{{ post.image.url }}" alt="Post image">
+                {% endif %}
+
+                {% if post.content %}
+                    <p>{{ post.content }}</p>
+                {% endif %}
+
             </div>
-        {% endif %}
+        {% empty %}
+            <div class="no-posts">
+                No posts shared yet.
+            </div>
+        {% endfor %}
 
-    {% empty %}
-        <p class="muted">No posts shared yet.</p>
-    {% endfor %}
+    </div>
+
 </div>
 
 {% endblock %}
